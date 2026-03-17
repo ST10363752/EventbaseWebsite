@@ -1,0 +1,559 @@
+﻿@model EventbaseWebsite.Controllers.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<!-- Hero Section with Parallax Effect -->
+<div class="hero-section position-relative overflow-hidden" data-aos="fade-in">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="row min-vh-50 align-items-center py-5">
+            <div class="col-lg-8 text-white" data-aos="fade-right" data-aos-delay="200">
+                <h1 class="display-3 fw-bold mb-4 animate__animated animate__fadeInUp">
+                    <i class="fas fa-crown text-warning me-3"></i>Welcome to Eventbase
+                </h1>
+                <p class="lead fs-3 mb-4 animate__animated animate__fadeInUp animate__delay-1s">
+                    Where extraordinary events come to life
+                </p>
+                <p class="fs-5 mb-5 opacity-90 animate__animated animate__fadeInUp animate__delay-2s">
+                    Experience seamless venue booking, event management, and professional coordination all in one elegant platform.
+                </p>
+                <div class="d-flex gap-3 animate__animated animate__fadeInUp animate__delay-3s">
+                    <a asp-controller="Venue" asp-action="Index" class="btn btn-gold btn-lg px-5">
+                        <i class="fas fa-building me-2"></i>Explore Venues
+                    </a>
+                    <a asp-controller="Event" asp-action="Index" class="btn btn-outline-gold btn-lg px-5">
+                        <i class="fas fa-calendar-alt me-2"></i>View Events
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4 d-none d-lg-block" data-aos="fade-left" data-aos-delay="400">
+                <div class="floating-card">
+                    <div class="stats-mini-card bg-white bg-opacity-10 backdrop-blur rounded-4 p-4">
+                        <h5 class="text-white mb-3"><i class="fas fa-chart-line me-2 text-gold"></i>Quick Stats</h5>
+                        <div class="d-flex justify-content-between text-white mb-2">
+                            <span>Venues:</span>
+                            <span class="fw-bold text-gold">@Model.TotalVenues</span>
+                        </div>
+                        <div class="d-flex justify-content-between text-white mb-2">
+                            <span>Events:</span>
+                            <span class="fw-bold text-gold">@Model.TotalEvents</span>
+                        </div>
+                        <div class="d-flex justify-content-between text-white">
+                            <span>Bookings:</span>
+                            <span class="fw-bold text-gold">@Model.TotalBookings</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Animated Wave Effect -->
+    <div class="wave wave1"></div>
+    <div class="wave wave2"></div>
+    <div class="wave wave3"></div>
+</div>
+
+<!-- Stats Cards with CountUp Animation -->
+<div class="container mt-5">
+    <div class="section-title text-center" data-aos="fade-up">
+        <h2>Platform Overview</h2>
+        <div class="title-decoration"></div>
+        <p class="text-muted mt-3">Your event management ecosystem at a glance</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="stat-card-modern text-center p-4">
+                <div class="stat-icon-wrapper bg-primary bg-opacity-10 rounded-circle mx-auto mb-3">
+                    <i class="fas fa-building fs-1 text-primary"></i>
+                </div>
+                <div class="stat-number-modern display-4 fw-bold text-primary mb-2">@Model.TotalVenues</div>
+                <h5 class="text-muted mb-3">Total Venues</h5>
+                <a asp-controller="Venue" asp-action="Index" class="btn btn-outline-primary btn-sm">
+                    Manage Venues <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="stat-card-modern text-center p-4">
+                <div class="stat-icon-wrapper bg-success bg-opacity-10 rounded-circle mx-auto mb-3">
+                    <i class="fas fa-calendar-alt fs-1 text-success"></i>
+                </div>
+                <div class="stat-number-modern display-4 fw-bold text-success mb-2">@Model.TotalEvents</div>
+                <h5 class="text-muted mb-3">Total Events</h5>
+                <a asp-controller="Event" asp-action="Index" class="btn btn-outline-success btn-sm">
+                    View Events <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="stat-card-modern text-center p-4">
+                <div class="stat-icon-wrapper bg-info bg-opacity-10 rounded-circle mx-auto mb-3">
+                    <i class="fas fa-ticket-alt fs-1 text-info"></i>
+                </div>
+                <div class="stat-number-modern display-4 fw-bold text-info mb-2">@Model.TotalBookings</div>
+                <h5 class="text-muted mb-3">Total Bookings</h5>
+                <a asp-controller="Booking" asp-action="Index" class="btn btn-outline-info btn-sm">
+                    Manage Bookings <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Venues Section -->
+<div class="container mt-5 pt-4">
+    <div class="section-title text-center" data-aos="fade-up">
+        <h2>Featured Venues</h2>
+        <div class="title-decoration"></div>
+        <p class="text-muted mt-3">Discover our most popular spaces</p>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var venue in Model.RecentVenues)
+        {
+            <div class="col-md-4" data-aos="flip-left" data-aos-delay="@(100 * venue.VenueId)">
+                <div class="card venue-card h-100">
+                    <div class="card-img-wrapper position-relative">
+                        <img src="@venue.ImageUrl" class="card-img-top" alt="@venue.VenueName">
+                        <div class="card-overlay">
+                            <span class="capacity-badge">
+                                <i class="fas fa-users me-2"></i>Up to @venue.Capacity guests
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">@venue.VenueName</h5>
+                        <p class="card-text text-muted mb-2">
+                            <i class="fas fa-map-marker-alt text-gold me-2"></i>@venue.Location
+                        </p>
+                        <p class="card-text">
+                            <small class="text-muted">
+                                <i class="fas fa-calendar-check me-2"></i>@(venue.Bookings?.Count ?? 0) upcoming bookings
+                            </small>
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pb-3">
+                        <a asp-controller="Venue" asp-action="Details" asp-route-id="@venue.VenueId"
+                           class="btn btn-outline-gold w-100">
+                            View Details <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Upcoming Events & Recent Bookings Row -->
+<div class="container mt-5">
+    <div class="row g-4">
+        <!-- Upcoming Events -->
+        <div class="col-lg-6" data-aos="fade-right">
+            <div class="card border-0 shadow-lg h-100">
+                <div class="card-header bg-primary text-white py-3">
+                    <h4 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>Upcoming Events</h4>
+                </div>
+                <div class="card-body">
+                    @if (Model.UpcomingEvents.Any())
+                    {
+                        <div class="timeline">
+                            @foreach (var item in Model.UpcomingEvents.Take(5))
+                            {
+                                <div class="timeline-item">
+                                    <div class="timeline-badge bg-gold">
+                                        <i class="fas fa-calendar-day"></i>
+                                    </div>
+                                    <div class="timeline-content">
+                                        <h6 class="fw-bold mb-1">@item.EventName</h6>
+                                        <p class="text-muted small mb-0">
+                                            <i class="fas fa-clock me-2"></i>@item.EventDate.ToString("MMMM dd, yyyy - hh:mm tt")
+                                        </p>
+                                        <p class="text-muted small">
+                                            <i class="fas fa-map-marker-alt me-2"></i>@item.Venue?.VenueName
+                                        </p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-4">
+                            <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">No upcoming events scheduled</p>
+                            <a asp-controller="Event" asp-action="Create" class="btn btn-primary">
+                                <i class="fas fa-plus-circle me-2"></i>Create Event
+                            </a>
+                        </div>
+                    }
+                </div>
+                <div class="card-footer bg-transparent text-center">
+                    <a asp-controller="Event" asp-action="Index" class="btn btn-link text-primary">
+                        View All Events <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Bookings -->
+        <div class="col-lg-6" data-aos="fade-left">
+            <div class="card border-0 shadow-lg h-100">
+                <div class="card-header bg-success text-white py-3">
+                    <h4 class="mb-0"><i class="fas fa-clock me-2"></i>Recent Bookings</h4>
+                </div>
+                <div class="card-body">
+                    @if (Model.RecentBookings.Any())
+                    {
+                        <div class="booking-list">
+                            @foreach (var item in Model.RecentBookings.Take(5))
+                            {
+                                <div class="booking-item d-flex align-items-center mb-3">
+                                    <div class="booking-icon bg-success bg-opacity-10 p-3 rounded-3 me-3">
+                                        <i class="fas fa-ticket-alt text-success"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h6 class="fw-bold mb-1">@item.Event?.EventName</h6>
+                                        <p class="text-muted small mb-0">
+                                            <i class="fas fa-building me-2"></i>@item.Venue?.VenueName
+                                        </p>
+                                        <small class="text-gold">
+                                            <i class="fas fa-calendar-check me-1"></i>@item.BookingDate.ToString("MMM dd, yyyy")
+                                        </small>
+                                    </div>
+                                    <a asp-controller="Booking" asp-action="Details" asp-route-id="@item.BookingId"
+                                       class="btn btn-sm btn-outline-gold">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-4">
+                            <i class="fas fa-ticket-alt fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">No recent bookings</p>
+                            <a asp-controller="Booking" asp-action="Create" class="btn btn-success">
+                                <i class="fas fa-plus-circle me-2"></i>Create Booking
+                            </a>
+                        </div>
+                    }
+                </div>
+                <div class="card-footer bg-transparent text-center">
+                    <a asp-controller="Booking" asp-action="Index" class="btn btn-link text-success">
+                        View All Bookings <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action Banner -->
+<div class="container mt-5 mb-5" data-aos="zoom-in">
+    <div class="cta-banner rounded-4 p-5 text-center text-white">
+        <h2 class="display-5 fw-bold mb-4">Ready to start planning?</h2>
+        <p class="lead mb-5">Join hundreds of event planners who trust Eventbase</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a asp-controller="Venue" asp-action="Create" class="btn btn-gold btn-lg px-5">
+                <i class="fas fa-plus-circle me-2"></i>Add Venue
+            </a>
+            <a asp-controller="Event" asp-action="Create" class="btn btn-outline-light btn-lg px-5">
+                <i class="fas fa-plus-circle me-2"></i>Create Event
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Add this CSS to your layout or here -->
+<style>
+    /* Hero Section */
+    .hero-section {
+        background: linear-gradient(135deg, #1A2B3C 0%, #0F1A24 100%);
+        min-height: 600px;
+        position: relative;
+        color: white;
+        margin-bottom: 2rem;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23C5A572" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,170.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+        background-size: cover;
+        opacity: 0.1;
+    }
+
+    /* Floating Card */
+    .floating-card {
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @@keyframes float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+
+    .backdrop-blur {
+        backdrop-filter: blur(10px);
+        background: rgba(255, 255, 255, 0.1) !important;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .text-gold {
+        color: var(--primary-gold) !important;
+    }
+
+    /* Modern Stat Cards */
+    .stat-card-modern {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        border: 1px solid rgba(197, 165, 114, 0.2);
+    }
+
+        .stat-card-modern:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(197, 165, 114, 0.2);
+            border-color: var(--primary-gold);
+        }
+
+    .stat-icon-wrapper {
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+    }
+
+    .stat-card-modern:hover .stat-icon-wrapper {
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    .stat-number-modern {
+        background: linear-gradient(135deg, var(--primary-navy), var(--primary-gold));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* Venue Cards */
+    .card-img-wrapper {
+        overflow: hidden;
+        position: relative;
+        height: 200px;
+    }
+
+        .card-img-wrapper img {
+            transition: transform 0.8s;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .card:hover .card-img-wrapper img {
+        transform: scale(1.1);
+    }
+
+    .card-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        padding: 20px;
+        transform: translateY(100%);
+        transition: transform 0.4s;
+    }
+
+    .card:hover .card-overlay {
+        transform: translateY(0);
+    }
+
+    .capacity-badge {
+        background: var(--primary-gold);
+        color: var(--primary-navy);
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: 500;
+        font-size: 0.9rem;
+    }
+
+    /* Timeline */
+    .timeline {
+        position: relative;
+        padding-left: 30px;
+    }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--primary-gold);
+            opacity: 0.3;
+        }
+
+    .timeline-item {
+        position: relative;
+        margin-bottom: 25px;
+    }
+
+    .timeline-badge {
+        position: absolute;
+        left: -40px;
+        top: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--primary-gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-navy);
+        font-size: 0.9rem;
+        box-shadow: 0 5px 15px rgba(197, 165, 114, 0.3);
+    }
+
+    .timeline-content {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 10px;
+        transition: all 0.3s;
+    }
+
+        .timeline-content:hover {
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+
+    /* Booking Items */
+    .booking-item {
+        background: #f8f9fa;
+        padding: 12px;
+        border-radius: 10px;
+        transition: all 0.3s;
+        border-left: 3px solid transparent;
+    }
+
+        .booking-item:hover {
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left-color: var(--primary-gold);
+            transform: translateX(5px);
+        }
+
+    /* CTA Banner */
+    .cta-banner {
+        background: linear-gradient(135deg, var(--primary-navy), #0F1A24);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .cta-banner:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--primary-gold) 0%, transparent 70%);
+            opacity: 0.1;
+            animation: rotate 20s linear infinite;
+        }
+
+    @@keyframes rotate {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* Waves Animation */
+    .wave {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100px;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.3" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,170.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+        background-size: cover;
+        background-repeat: no-repeat;
+        animation: wave 10s linear infinite;
+    }
+
+    .wave2 {
+        bottom: 20px;
+        opacity: 0.5;
+        animation: wave 15s linear infinite reverse;
+    }
+
+    .wave3 {
+        bottom: 40px;
+        opacity: 0.2;
+        animation: wave 20s linear infinite;
+    }
+
+    @@keyframes wave {
+        0% {
+            transform: translateX(0);
+        }
+
+        50% {
+            transform: translateX(-25%);
+        }
+
+        100% {
+            transform: translateX(0);
+        }
+    }
+
+    /* Buttons */
+    .btn-gold {
+        background: var(--primary-gold);
+        color: var(--primary-navy);
+        border: none;
+        transition: all 0.3s;
+    }
+
+        .btn-gold:hover {
+            background: #b39564;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(197, 165, 114, 0.4);
+        }
+
+    .btn-outline-gold {
+        border: 2px solid var(--primary-gold);
+        color: var(--primary-gold);
+        background: transparent;
+        transition: all 0.3s;
+    }
+
+        .btn-outline-gold:hover {
+            background: var(--primary-gold);
+            color: var(--primary-navy);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(197, 165, 114, 0.3);
+        }
+</style>

@@ -1,0 +1,74 @@
+﻿@model EventbaseWebsite.Models.Venue
+
+@{
+    ViewData["Title"] = "Venue Details";
+}
+
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card">
+                <img src="@Model.ImageUrl" class="card-img-top" alt="@Model.VenueName" style="height: 300px; object-fit: cover;">
+                <div class="card-body">
+                    <h2 class="card-title fw-bold">@Model.VenueName</h2>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5><i class="fas fa-info-circle text-primary me-2"></i>Venue Information</h5>
+                            <table class="table table-borderless">
+                                <tr>
+                                    <td><i class="fas fa-map-marker-alt text-muted me-2"></i>Location:</td>
+                                    <td><strong>@Model.Location</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fas fa-users text-muted me-2"></i>Capacity:</td>
+                                    <td><strong>@Model.Capacity</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><i class="fas fa-calendar-check text-muted me-2"></i>Total Bookings:</td>
+                                    <td><strong>@(Model.Bookings?.Count ?? 0)</strong></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Bookings at this Venue -->
+                    @if (Model.Bookings != null && Model.Bookings.Any())
+                    {
+                        <h5 class="mt-4"><i class="fas fa-calendar-alt text-success me-2"></i>Upcoming Bookings</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Event Name</th>
+                                        <th>Event Date</th>
+                                        <th>Booking Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var booking in Model.Bookings.Where(b => b.Event != null))
+                                    {
+                                        <tr>
+                                            <td>@booking.Event?.EventName</td>
+                                            <td>@(booking.Event?.EventDate.ToString("MMM dd, yyyy HH:mm"))</td>
+                                            <td>@booking.BookingDate.ToString("MMM dd, yyyy")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+
+                    <div class="mt-4 text-center">
+                        <a asp-action="Edit" asp-route-id="@Model.VenueId" class="btn btn-primary btn-lg me-2">
+                            <i class="fas fa-edit me-2"></i>Edit
+                        </a>
+                        <a asp-action="Index" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-arrow-left me-2"></i>Back to List
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

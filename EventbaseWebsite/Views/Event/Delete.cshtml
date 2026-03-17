@@ -1,0 +1,65 @@
+﻿@model EventbaseWebsite.Models.Event
+
+@{
+    ViewData["Title"] = "Delete Event";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Confirm Deletion
+                    </h4>
+                </div>
+                <div class="card-body p-4 text-center">
+                    <i class="fas fa-calendar-alt fa-5x text-danger mb-4"></i>
+                    <h3 class="mb-3">Are you sure you want to delete this event?</h3>
+                    <p class="lead mb-4">"@Model.EventName" on @Model.EventDate.ToString("MMMM dd, yyyy")</p>
+
+                    @if (ViewBag.HasBookings != null && ViewBag.HasBookings)
+                    {
+                        <div class="alert alert-danger animate__animated animate__pulse">
+                            <i class="fas fa-ban me-2"></i>
+                            <strong>Cannot Delete:</strong> This event has existing bookings. Please delete all bookings first.
+                        </div>
+                        <a asp-action="Index" class="btn btn-secondary btn-lg">Back to List</a>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning">
+                            <i class="fas fa-info-circle me-2"></i>
+                            This action cannot be undone.
+                        </div>
+
+                        <dl class="row text-start mb-4">
+                            <dt class="col-sm-3">Event Name:</dt>
+                            <dd class="col-sm-9">@Model.EventName</dd>
+
+                            <dt class="col-sm-3">Date:</dt>
+                            <dd class="col-sm-9">@Model.EventDate.ToString("MMMM dd, yyyy hh:mm tt")</dd>
+
+                            <dt class="col-sm-3">Venue:</dt>
+                            <dd class="col-sm-9">@(Model.Venue?.VenueName ?? "Not assigned")</dd>
+
+                            @if (!string.IsNullOrEmpty(Model.Description))
+                            {
+                                <dt class="col-sm-3">Description:</dt>
+                                <dd class="col-sm-9">@Model.Description</dd>
+                            }
+                        </dl>
+
+                        <form asp-action="Delete" class="d-grid gap-2 d-md-flex justify-content-md-center">
+                            <input type="hidden" asp-for="EventId" />
+                            <a asp-action="Index" class="btn btn-secondary btn-lg px-4">Cancel</a>
+                            <button type="submit" class="btn btn-danger btn-lg px-4">
+                                <i class="fas fa-trash me-2"></i>Delete Event
+                            </button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,115 @@
+﻿@model EventbaseWebsite.Models.Booking
+
+@{
+    ViewData["Title"] = "Edit Booking";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-edit me-2"></i>Edit Booking #@Model.BookingId
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Edit" id="editForm">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                        <input type="hidden" asp-for="BookingId" />
+
+                        <div class="mb-4">
+                            <label asp-for="EventId" class="form-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
+                                <select asp-for="EventId" class="form-select" asp-items="ViewBag.EventId" id="EventId">
+                                    <option value="">-- Select Event --</option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="EventId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="VenueId" class="form-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-building"></i></span>
+                                <select asp-for="VenueId" class="form-select" asp-items="ViewBag.VenueId" id="VenueId">
+                                    <option value="">-- Select Venue --</option>
+                                </select>
+                            </div>
+                            <span asp-validation-for="VenueId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="BookingDate" class="form-label fw-bold"></label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-calendar-day"></i></span>
+                                <input asp-for="BookingDate" class="form-control" type="date" id="BookingDate" />
+                            </div>
+                            <span asp-validation-for="BookingDate" class="text-danger"></span>
+                        </div>
+
+                        <!-- Availability Status -->
+                        <div id="availabilityStatus" class="mb-4" style="display: none;">
+                            <div class="alert" id="availabilityMessage"></div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-action="Index" class="btn btn-secondary btn-lg px-4">
+                                <i class="fas fa-times me-2"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-info btn-lg px-4 text-white" id="submitBtn">
+                                <i class="fas fa-save me-2"></i>Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function() {
+            var originalVenueId = $('#VenueId').val();
+            var originalEventId = $('#EventId').val();
+
+            $('#VenueId, #EventId').change(function() {
+                var currentVenueId = $('#VenueId').val();
+                var currentEventId = $('#EventId').val();
+
+                if (currentVenueId && currentEventId) {
+                    $.ajax({
+                        url: '@Url.Action("CheckAvailability", "Booking")',
+                        type: 'GET',
+                        data: {
+                            venueId: currentVenueId,
+                            eventId: currentEventId,
+                            excludeBookingId: @Model.BookingId
+                        },
+                        success: function(response) {
+                            $('#availabilityStatus').show();
+                            if (response.available) {
+                                $('#availabilityMessage').removeClass('alert-danger').addClass('alert-success')
+                                    .html('<i class="fas fa-check-circle me-2"></i>' + response.message);
+                                $('#submitBtn').prop('disabled', false);
+                            } else {
+                                $('#availabilityMessage').removeClass('alert-success').addClass('alert-danger')
+                                    .html('<i class="fas fa-exclamation-circle me-2"></i>' + response.message);
+                                $('#submitBtn').prop('disabled', true);
+                            }
+                        }
+                    });
+                } else {
+                    $('#availabilityStatus').hide();
+                    $('#submitBtn').prop('disabled', false);
+                }
+            });
+        });
+    </script>
+}
